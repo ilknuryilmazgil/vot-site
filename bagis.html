@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bağış Yap — VOT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero {
+      background: radial-gradient(ellipse at top, #1a0a3a 0%, var(--bg-dark) 60%);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-pixel);
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .page-hero p {
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* WHY DONATE */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .why-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .why-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-4px);
+      box-shadow: var(--glow);
+    }
+
+    .why-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .why-card h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .why-card p { color: var(--gray); font-size: 0.82rem; line-height: 1.7; }
+
+    /* DONATION CARD */
+    .donation-wrapper { max-width: 780px; margin: 0 auto; }
+
+    .donation-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(124,58,237,0.15);
+    }
+
+    /* Tabs */
+    .donation-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+
+    .donation-tab {
+      padding: 1rem 1.5rem;
+      background: var(--bg-card2);
+      border: none;
+      color: var(--gray);
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid transparent;
+    }
+
+    .donation-tab.active {
+      background: var(--bg-card);
+      color: var(--white);
+      border-bottom-color: var(--purple-light);
+    }
+
+    .donation-tab:first-child { border-right: 1px solid var(--border); }
+
+    .donation-tab .tab-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .donation-tab.active .tab-dot::after {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--purple-light);
+      border-radius: 50%;
+    }
+
+    /* Body */
+    .donation-body { padding: 1.75rem; }
+
+    /* Amount buttons */
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .amount-btn {
+      padding: 0.75rem 0.5rem;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--white);
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .amount-btn:hover {
+      border-color: var(--purple-light);
+      background: rgba(124,58,237,0.15);
+    }
+
+    .amount-btn.active {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      border-color: transparent;
+      box-shadow: var(--glow);
+      position: relative;
+    }
+
+    .amount-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 6px solid var(--pink);
+    }
+
+    /* Custom amount */
+    .custom-amount-row { margin-bottom: 1.5rem; display: none; }
+    .custom-amount-row.visible { display: flex; gap: 0.5rem; }
+
+    .custom-amount-row input {
+      flex: 1;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--white);
+      font-family: var(--font-main);
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .custom-amount-row input:focus { border-color: var(--purple-light); }
+    .custom-amount-row input::placeholder { color: var(--gray); font-weight: 400; }
+
+    /* Impact box */
+    .donation-impact {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s;
+    }
+
+    .impact-icon-wrap {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 120px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(236,72,153,0.2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+
+    .impact-text p { color: var(--gray); font-size: 0.875rem; line-height: 1.7; }
+    .impact-text p strong { color: var(--yellow); }
+
+    /* Buttons */
+    .donation-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    .btn-donate {
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-main);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.04em;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+
+    .btn-donate-main {
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      color: #0a0a1a;
+    }
+
+    .btn-donate-main:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(249,115,22,0.4); }
+
+    .btn-donate-fast {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: var(--white);
+      box-shadow: var(--glow);
+    }
+
+    .btn-donate-fast:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    .donation-secure {
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    /* IBAN MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 0 60px rgba(124,58,237,0.3);
+      position: relative;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--gray);
+      font-size: 1rem;
+      width: 32px; height: 32px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover { color: var(--white); border-color: var(--purple); }
+
+    .modal-title {
+      font-family: var(--font-pixel);
+      font-size: 0.75rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    .modal-subtitle {
+      color: var(--gray);
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-subtitle strong { color: var(--yellow); }
+
+    .iban-box {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .iban-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .iban-row:last-child { margin-bottom: 0; }
+
+    .iban-label {
+      color: var(--gray);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .iban-value {
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+    }
+
+    .copy-btn {
+      background: rgba(124,58,237,0.2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--purple-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.6rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-left: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover { background: var(--purple); color: var(--white); }
+    .copy-btn.copied { background: rgba(34,197,94,0.2); color: #4ade80; border-color: rgba(34,197,94,0.3); }
+
+    .modal-note {
+      color: var(--gray);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .amount-grid { grid-template-columns: repeat(2, 1fr); }
+      .donation-impact { grid-template-columns: 80px 1fr; }
+      .impact-icon-wrap { font-size: 2rem; }
+      .donation-btns { grid-template-columns: 1fr; }
+      .iban-value { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+      <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="hakkimizda.html">Hakkımızda</a></li>
+      <li><a href="yonetim.html">Yönetim</a></li>
+      <li><a href="projeler.html">Projeler</a></li>
+      <li><a href="etkinlikler.html">Etkinlikler</a></li>
+      <li><a href="gonullu.html">Gönüllü Ol</a></li>
+      <li><a href="bagis.html" class="active">Bağış Yap</a></li>
+      <li><a href="iletisim.html" class="nav-cta">İletişim</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main>
+    <div class="page-hero">
+      <div style="position:relative; z-index:2;">
+        <div class="tag">// DESTEK OL</div>
+        <h1>Oyun Tasarımına<br>Bağış Yap</h1>
+        <p>Adana'da oyun geliştirme ekosistemini büyütmemize destek ol. Her bağış, bir sonraki nesil oyun tasarımcısını yetiştirmemize katkı sağlar.</p>
+      </div>
+    </div>
+
+    <div class="pixel-divider"></div>
+
+    <!-- WHY DONATE -->
+    <section>
+      <div class="container">
+        <div class="tag" style="display:block; text-align:center; margin-bottom:2rem;">// NEDEN VOT'A BAĞIŞ?</div>
+        <div class="why-grid">
+          <div class="why-card observe">
+            <span class="why-icon">🎓</span>
+            <h3>Eğitim & Atölyeler</h3>
+            <p>Bağışlarınız ücretsiz oyun tasarımı atölyelerini, konferansları ve eğitim materyallerini mümkün kılar.</p>
+          </div>
+          <div class="why-card observe">
+            <span class="why-icon">🏆</span>
+            <h3>Game Jam & Yarışmalar</h3>
+            <p>Genç tasarımcıları teşvik eden game jam etkinlikleri ve ödüllü yarışmalar düzenlenmesine katkı sağlarsınız.</p>
+          </div>
+          <div class="why-card observe">
+            <span class="why-icon">🤝</span>
+            <h3>Mentorluk Programı</h3>
+            <p>Sektör profesyonelleriyle bire bir mentörlük imkânı sunmamıza ve kariyer desteği programlarına zemin hazırlarsınız.</p>
+          </div>
+        </div>
+
+        <!-- DONATION WIDGET -->
+        <div class="donation-wrapper observe">
+          <div class="donation-card">
+            <div class="donation-tabs">
+              <button class="donation-tab active" data-tab="once" onclick="setDonationType('once', this)">
+                <span class="tab-dot"></span>
+                Tek Seferlik Bağış
+              </button>
+              <button class="donation-tab" data-tab="monthly" onclick="setDonationType('monthly', this)">
+                <span class="tab-dot"></span>
+                Aylık Düzenli Bağış
+              </button>
+            </div>
+            <div class="donation-body">
+              <div class="amount-grid">
+                <button class="amount-btn active" data-amount="100" onclick="selectAmount(100, this)">₺100</button>
+                <button class="amount-btn" data-amount="250" onclick="selectAmount(250, this)">₺250</button>
+                <button class="amount-btn" data-amount="500" onclick="selectAmount(500, this)">₺500</button>
+                <button class="amount-btn" data-amount="other" onclick="selectAmount('other', this)">Diğer</button>
+              </div>
+              <div class="custom-amount-row" id="custom-row">
+                <input type="number" id="custom-input" placeholder="Tutar giriniz (₺)" min="10" oninput="updateImpact()">
+              </div>
+              <div class="donation-impact">
+                <div class="impact-icon-wrap" id="impact-icon">🎮</div>
+                <div class="impact-text">
+                  <p id="impact-text">Yapacağınız <strong>₺100</strong> bağış ile bir oyun tasarım atölyesine katılacak <strong>2 öğrencinin</strong> eğitim materyallerini karşılayabilirsiniz.</p>
+                </div>
+              </div>
+              <div class="donation-btns">
+                <button class="btn-donate btn-donate-main" onclick="donate()">♥ BAĞIŞ YAP</button>
+                <button class="btn-donate btn-donate-fast" onclick="quickDonate()">⚡ HIZLI BAĞIŞ YAP</button>
+              </div>
+              <p class="donation-secure">🔒 Güvenli ödeme &nbsp;·&nbsp; 7/24 destek</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:0.5rem; display:inline-flex;">
+            <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+            <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+          </a>
+          <p>Adana merkezli, oyun tasarımı alanında kariyer yapmak isteyen herkese açık sivil toplum kuruluşu.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/vot_stk?igsh=MTUwZGlqc2VvcXVtcg==" class="social-icon" target="_blank" rel="noopener">📸</a>
+            <a href="#" class="social-icon">🐦</a>
+            <a href="https://www.linkedin.com/company/vot_stk/?lipi=urn%3Ali%3Apage%3Ad_flagship3_company%3B5Ob9W7m2QhSc664IVXyoxA%3D%3D" class="social-icon" target="_blank" rel="noopener">💼</a>
+            <a href="#" class="social-icon">▶️</a>
+            <a href="#" class="social-icon">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>SAYFALAR</h4>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="yonetim.html">Yönetim Ekibi</a></li>
+            <li><a href="projeler.html">Projeler</a></li>
+            <li><a href="etkinlikler.html">Etkinlikler</a></li>
+            <li><a href="gonullu.html">Gönüllü Ol</a></li>
+            <li><a href="bagis.html">Bağış Yap</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>İLETİŞİM</h4>
+          <ul>
+            <li><a href="#">📍 Adana, Türkiye</a></li>
+            <li><a href="mailto:vot.stk@gmail.com">✉️ vot.stk@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 <span>Video Oyunu Tasarımı Derneği</span>. Tüm hakları saklıdır.</p>
+        <p>Adana'dan 🎮 ile yapıldı</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- IBAN MODAL -->
+  <div class="modal-overlay" id="ibanModal" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-title" id="modal-title">// BAĞIŞ BİLGİLERİ</div>
+      <p class="modal-subtitle" id="modal-subtitle">Aşağıdaki hesaba EFT/havale yapabilirsiniz.</p>
+      <div class="iban-box">
+        <div class="iban-row">
+          <span class="iban-label">Alıcı</span>
+          <span class="iban-value">Video Oyunu Tasarımı Derneği</span>
+        </div>
+        <div class="iban-row">
+          <span class="iban-label">IBAN</span>
+          <div style="display:flex; align-items:center;">
+            <span class="iban-value" id="iban-text">TR71 0001 0019 2298 3581 8750 01</span>
+            <button class="copy-btn" id="copy-btn" onclick="copyIban()">Kopyala</button>
+          </div>
+        </div>
+        <div class="iban-row">
+          <span class="iban-label">Açıklama</span>
+          <span class="iban-value" id="modal-aciklama" style="color:var(--yellow);">Bağış</span>
+        </div>
+      </div>
+      <p class="modal-note">Açıklama kısmına adınızı ve bağış tutarını yazmanızı öneririz.<br>Sorularınız için: <a href="mailto:vot.stk@gmail.com" style="color:var(--purple-light);">vot.stk@gmail.com</a></p>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    const impactData = {
+      once: {
+        100:   { icon: '🎮', text: 'Yapacağınız <strong>₺100</strong> bağış ile bir oyun tasarım atölyesine katılacak <strong>2 öğrencinin</strong> eğitim materyallerini karşılayabilirsiniz.' },
+        250:   { icon: '🖥️', text: '<strong>₺250</strong> bağışınız ile bir konferans etkinliğimizin projeksiyon ve ses ekipmanı masraflarını karşılamamıza destek olursunuz.' },
+        500:   { icon: '🏆', text: '<strong>₺500</strong> ile derneğimizin düzenlediği <strong>game jam</strong> yarışmasında kazanana verilecek ödülün sponsoru olabilirsiniz.' },
+        other: { icon: '💜', text: 'Belirleyeceğiniz tutarla VOT\'un oyun tasarımı eğitimi, etkinlik ve networking faaliyetlerine doğrudan destek olabilirsiniz.' },
+      },
+      monthly: {
+        100:   { icon: '📚', text: 'Aylık <strong>₺100</strong> ile her ay düzenlediğimiz <strong>ücretsiz atölyeler</strong> için kaynak ve içerik üretmemize katkı sağlarsınız.' },
+        250:   { icon: '🌐', text: 'Aylık <strong>₺250</strong> bağışınız derneğimizin <strong>web sitesi, domain ve yazılım abonelikleri</strong>ni karşılamamıza yardımcı olur.' },
+        500:   { icon: '🚀', text: 'Aylık <strong>₺500</strong> ile her ay en az <strong>bir oyun tasarımcısına</strong> mentorluk programı sunmamızı mümkün kılarsınız.' },
+        other: { icon: '🎯', text: 'Seçeceğiniz aylık tutar ile VOT\'un sürdürülebilir büyümesine uzun vadeli destek sağlarsınız.' },
+      }
+    };
+
+    let currentType = 'once';
+    let currentAmount = 100;
+
+    function setDonationType(type, btn) {
+      currentType = type;
+      document.querySelectorAll('.donation-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      updateImpact();
+    }
+
+    function selectAmount(amount, btn) {
+      currentAmount = amount;
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const customRow = document.getElementById('custom-row');
+      if (amount === 'other') {
+        customRow.classList.add('visible');
+      } else {
+        customRow.classList.remove('visible');
+        updateImpact();
+      }
+    }
+
+    function updateImpact() {
+      const key = currentAmount === 'other' ? 'other' : currentAmount;
+      const data = (impactData[currentType] || impactData.once)[key] || impactData.once.other;
+      document.getElementById('impact-icon').textContent = data.icon;
+      document.getElementById('impact-text').innerHTML = data.text;
+    }
+
+    function openModal(fast) {
+      const amt = currentAmount === 'other'
+        ? (document.getElementById('custom-input').value || '')
+        : currentAmount;
+      const type = currentType === 'monthly' ? 'Aylık' : 'Tek Seferlik';
+      const aciklama = amt ? `${type} Bağış – ₺${amt}` : `${type} Bağış`;
+      document.getElementById('modal-aciklama').textContent = aciklama;
+      document.getElementById('modal-subtitle').innerHTML =
+        amt
+          ? `<strong>₺${amt}</strong> ${type.toLowerCase()} bağışınız için teşekkürler. Aşağıdaki hesaba EFT/havale yapabilirsiniz.`
+          : 'Aşağıdaki hesaba EFT/havale yapabilirsiniz.';
+      document.getElementById('copy-btn').textContent = 'Kopyala';
+      document.getElementById('copy-btn').classList.remove('copied');
+      document.getElementById('ibanModal').classList.add('open');
+    }
+
+    function donate() { openModal(false); }
+    function quickDonate() { openModal(true); }
+
+    function closeModal() {
+      document.getElementById('ibanModal').classList.remove('open');
+    }
+
+    function closeModalOutside(e) {
+      if (e.target === document.getElementById('ibanModal')) closeModal();
+    }
+
+    function copyIban() {
+      navigator.clipboard.writeText('TR710001001922983581875001').then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Kopyalandı ✓';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Kopyala'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>

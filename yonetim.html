@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yönetim Ekibi — VOT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero {
+      background: radial-gradient(ellipse at top, #1a0a3a 0%, var(--bg-dark) 60%);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-pixel);
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .page-hero p {
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* TEAM GRID */
+    .team-section { }
+
+    /* Board */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .member-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .member-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-6px);
+      box-shadow: var(--glow);
+    }
+
+    .member-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .member-photo-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+
+    .member-photo-placeholder.c1 { background: linear-gradient(135deg, #3730a3, #7c3aed); }
+    .member-photo-placeholder.c2 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .member-photo-placeholder.c3 { background: linear-gradient(135deg, #0e7490, #3730a3); }
+    .member-photo-placeholder.c4 { background: linear-gradient(135deg, #065f46, #0e7490); }
+    .member-photo-placeholder.c5 { background: linear-gradient(135deg, #92400e, #d97706); }
+    .member-photo-placeholder.c6 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .member-photo-placeholder.c7 { background: linear-gradient(135deg, #be185d, #f97316); }
+
+    .member-body { padding: 1.25rem 1rem; }
+
+    .member-role {
+      display: inline-block;
+      font-family: var(--font-pixel);
+      font-size: 0.42rem;
+      background: rgba(124,58,237,0.2);
+      color: var(--purple-light);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .member-role.president { background: rgba(251,191,36,0.15); color: var(--yellow); border-color: rgba(251,191,36,0.3); }
+    .member-role.vp { background: rgba(249,115,22,0.15); color: var(--orange); border-color: rgba(249,115,22,0.3); }
+
+    .member-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .member-desc {
+      color: var(--gray);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    /* Founders row */
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .section-sep {
+      text-align: center;
+      margin: 3rem 0 2rem;
+      position: relative;
+    }
+
+    .section-sep::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-sep span {
+      position: relative;
+      background: var(--bg-dark);
+      padding: 0 1rem;
+      font-family: var(--font-pixel);
+      font-size: 0.5rem;
+      color: var(--gray);
+      letter-spacing: 0.15em;
+    }
+
+    @media (max-width: 900px) {
+      .board-grid { grid-template-columns: repeat(2, 1fr); }
+      .founders-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .board-grid { grid-template-columns: 1fr; }
+      .founders-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+      <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="hakkimizda.html">Hakkımızda</a></li>
+      <li><a href="yonetim.html" class="active">Yönetim</a></li>
+      <li><a href="projeler.html">Projeler</a></li>
+      <li><a href="etkinlikler.html">Etkinlikler</a></li>
+      <li><a href="gonullu.html">Gönüllü Ol</a></li>
+      <li><a href="bagis.html">Bağış Yap</a></li>
+      <li><a href="iletisim.html" class="nav-cta">İletişim</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main>
+    <div class="page-hero">
+      <div style="position:relative; z-index:2;">
+        <div class="tag">// YÖNETİM EKİBİ</div>
+        <h1>Ekibimizle Tanışın</h1>
+        <p>Farklı disiplinlerden bir araya gelen, oyun tasarımı tutkusunu paylaşan ekibimiz.</p>
+      </div>
+    </div>
+
+    <div class="pixel-divider"></div>
+
+    <!-- TEAM -->
+    <section class="team-section">
+      <div class="container">
+
+        <!-- Board Members -->
+        <div class="tag" style="display:block; text-align:center; margin-bottom:2rem;">// YÖNETİM KURULU</div>
+        <div class="board-grid">
+
+          <div class="member-card observe">
+            <img src="img/team/Asil Bozdoğan.jpeg" class="member-photo" alt="Asil Bozdoğan">
+            <div class="member-body">
+              <div class="member-role president">BAŞKAN</div>
+              <div class="member-name">Asil Bozdoğan</div>
+              <div class="member-desc">3D Tasarımcı, ATÜ VOT kurucusu ve başkanı</div>
+            </div>
+          </div>
+
+          <div class="member-card observe">
+            <img src="img/team/İlknur Yılmazgil.jpeg" class="member-photo" alt="İlknur Yılmazgil">
+            <div class="member-body">
+              <div class="member-role vp">BAŞKAN YARDIMCISI</div>
+              <div class="member-name">İlknur Yılmazgil</div>
+              <div class="member-desc">Psikolog, yazılımcı, Tide Mobile kurucusu</div>
+            </div>
+          </div>
+
+          <div class="member-card observe">
+            <img src="img/team/Erdem Sosar.jpeg" class="member-photo" alt="Erdem Sosar">
+            <div class="member-body">
+              <div class="member-role">GENEL SEKRETER</div>
+              <div class="member-name">Erdem Sosar</div>
+              <div class="member-desc">Godot oyun tasarımcısı, indie oyun geliştirici, pixel sanatçı</div>
+            </div>
+          </div>
+
+          <div class="member-card observe">
+            <img src="img/team/Ege Burkaş.jpeg" class="member-photo" alt="Rıdvan Ege Burkaş">
+            <div class="member-body">
+              <div class="member-role">SAYMAN</div>
+              <div class="member-name">Rıdvan Ege Burkaş</div>
+              <div class="member-desc">Enerji sistemleri mühendisi, oyun senaryo yazarı, ATÜ VOT başkan yardımcısı</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="section-sep">
+          <span>// KURUCU ÜYELER</span>
+        </div>
+
+        <!-- Founding Members -->
+        <div class="founders-grid">
+
+          <div class="member-card observe">
+            <img src="img/team/Cansun Tanıl Tabakoğlu.jpeg" class="member-photo" alt="Cansun Tanıl Tabakoğlu">
+            <div class="member-body">
+              <div class="member-role">KURUCU ÜYE</div>
+              <div class="member-name">Cansun Tanıl Tabakoğlu</div>
+              <div class="member-desc">İşletme mühendisi, yazılımcı, Tide Mobile Kurucusu</div>
+            </div>
+          </div>
+
+          <div class="member-card observe">
+            <img src="img/team/Yunus Emre Erdoğan.jpeg" class="member-photo" alt="Yunus Emre Erdoğan">
+            <div class="member-body">
+              <div class="member-role">KURUCU ÜYE</div>
+              <div class="member-name">Yunus Emre Erdoğan</div>
+              <div class="member-desc">Yapay zeka operatörü, ATÜ VOT kurucu üyesi</div>
+            </div>
+          </div>
+
+          <div class="member-card observe">
+            <img src="img/team/Çiğdem Kaplan.jpeg" class="member-photo" alt="Çiğdem Kaplan">
+            <div class="member-body">
+              <div class="member-role">KURUCU ÜYE</div>
+              <div class="member-name">Çiğdem Kaplan</div>
+              <div class="member-desc">Türk dili ve edebiyatı öğretmeni, içerik üreticisi, Kişisel Hoca sayfa sorumlusu</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- JOIN CTA -->
+    <section style="background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(236,72,153,0.1)); border-top:1px solid var(--border); text-align:center;">
+      <div class="container observe">
+        <div class="tag" style="display:block; margin-bottom:1rem;">// KATIL</div>
+        <h2 class="section-title">Ekibimizin Bir Parçası Ol</h2>
+        <p style="color:var(--gray); margin-bottom:2rem; max-width:500px; margin-left:auto; margin-right:auto; line-height:1.8;">
+          Oyun geliştirme tutkunu taşıyan herkes bu topluluğun bir parçası olabilir.
+        </p>
+        <a href="iletisim.html" class="btn btn-primary">Bize Ulaş</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:0.5rem; display:inline-flex;">
+            <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+            <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+          </a>
+          <p>Adana merkezli, oyun tasarımı alanında kariyer yapmak isteyen herkese açık sivil toplum kuruluşu.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/vot_stk?igsh=MTUwZGlqc2VvcXVtcg==" class="social-icon" target="_blank" rel="noopener">📸</a>
+            <a href="#" class="social-icon">🐦</a>
+            <a href="https://www.linkedin.com/company/vot_stk/?lipi=urn%3Ali%3Apage%3Ad_flagship3_company%3B5Ob9W7m2QhSc664IVXyoxA%3D%3D" class="social-icon" target="_blank" rel="noopener">💼</a>
+            <a href="#" class="social-icon">▶️</a>
+            <a href="#" class="social-icon">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>SAYFALAR</h4>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="yonetim.html">Yönetim Ekibi</a></li>
+            <li><a href="projeler.html">Projeler</a></li>
+            <li><a href="etkinlikler.html">Etkinlikler</a></li>
+      <li><a href="gonullu.html">Gönüllü Ol</a></li>
+            <li><a href="bagis.html">Bağış Yap</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>İLETİŞİM</h4>
+          <ul>
+            <li><a href="#">📍 Adana, Türkiye</a></li>
+            <li><a href="mailto:vot.stk@gmail.com">✉️ vot.stk@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 <span>Video Oyunu Tasarımı Derneği</span>. Tüm hakları saklıdır.</p>
+        <p>Adana'dan 🎮 ile yapıldı</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

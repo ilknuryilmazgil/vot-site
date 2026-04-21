@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hakkımızda — VOT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero {
+      background: radial-gradient(ellipse at top, #1a0a3a 0%, var(--bg-dark) 60%);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero-stars { position: absolute; inset: 0; pointer-events: none; }
+
+    .page-hero .tag { margin-bottom: 1.5rem; }
+
+    .page-hero h1 {
+      font-family: var(--font-pixel);
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .page-hero p {
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* MISSION */
+    .mission {
+      background: radial-gradient(ellipse at center, rgba(124,58,237,0.06) 0%, transparent 70%);
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .mission-text h2 {
+      font-family: var(--font-pixel);
+      font-size: clamp(0.8rem, 2vw, 1.1rem);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .mission-text p {
+      color: var(--gray);
+      line-height: 1.9;
+      margin-bottom: 1rem;
+      font-size: 0.975rem;
+    }
+
+    .mission-visual {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .mission-visual h3 {
+      font-family: var(--font-pixel);
+      font-size: 0.65rem;
+      color: var(--yellow);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .milestone {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .milestone-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 10px var(--purple);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .milestone-dot.yellow { background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
+    .milestone-dot.pink { background: var(--pink); box-shadow: 0 0 10px var(--pink); }
+    .milestone-dot.orange { background: var(--orange); box-shadow: 0 0 10px var(--orange); }
+
+    .milestone-text h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .milestone-text p { font-size: 0.8rem; color: var(--gray); margin: 0; line-height: 1.5; }
+
+    /* WHAT WE DO */
+    .what-we-do { background: var(--bg-card); }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pillar {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .pillar.p1::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+    .pillar.p2::before { background: linear-gradient(90deg, var(--orange), var(--yellow)); }
+    .pillar.p3::before { background: linear-gradient(90deg, var(--pink), var(--purple)); }
+
+    .pillar:hover {
+      border-color: var(--purple);
+      transform: translateY(-5px);
+      box-shadow: var(--glow);
+    }
+
+    .pillar-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .pillar h3 { font-weight: 800; font-size: 1rem; margin-bottom: 0.75rem; }
+    .pillar p { color: var(--gray); font-size: 0.875rem; line-height: 1.7; }
+
+    /* VALUES */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .value-card {
+      display: flex;
+      gap: 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: all 0.3s;
+    }
+
+    .value-card:hover {
+      border-color: var(--purple);
+      box-shadow: var(--glow);
+    }
+
+    .value-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .vi1 { background: rgba(124,58,237,0.2); }
+    .vi2 { background: rgba(249,115,22,0.2); }
+    .vi3 { background: rgba(236,72,153,0.2); }
+    .vi4 { background: rgba(251,191,36,0.2); }
+
+    .value-text h3 { font-weight: 800; margin-bottom: 0.5rem; font-size: 0.95rem; }
+    .value-text p { color: var(--gray); font-size: 0.85rem; line-height: 1.6; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(236,72,153,0.1));
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: var(--font-pixel);
+      font-size: clamp(0.8rem, 2vw, 1.1rem);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .cta-section p { color: var(--gray); margin-bottom: 2rem; }
+
+    @media (max-width: 768px) {
+      .mission-grid { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+      <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="hakkimizda.html" class="active">Hakkımızda</a></li>
+      <li><a href="yonetim.html">Yönetim</a></li>
+      <li><a href="projeler.html">Projeler</a></li>
+      <li><a href="etkinlikler.html">Etkinlikler</a></li>
+      <li><a href="gonullu.html">Gönüllü Ol</a></li>
+      <li><a href="bagis.html">Bağış Yap</a></li>
+      <li><a href="iletisim.html" class="nav-cta">İletişim</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main>
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="page-hero-stars" id="hero-stars"></div>
+      <div style="position:relative; z-index:2;">
+        <div class="tag">// HAKKIMIZDA</div>
+        <h1>Biz Kimiz?</h1>
+        <p>Adana'da kurulan, video oyunu tasarımcılarına yönelik Türkiye'nin öncü STK'larından biriyiz.</p>
+      </div>
+    </div>
+
+    <div class="pixel-divider"></div>
+
+    <!-- MISSION -->
+    <section class="mission">
+      <div class="container">
+        <div class="mission-grid">
+          <div class="mission-text observe">
+            <div class="tag">// MİSYONUMUZ</div>
+            <h2>Oyun Tasarımı<br>Ekosistemini Büyütmek</h2>
+            <p>
+              Biz 2026 Adana kuruluşlu Video Oyunu Tasarımı Derneği'yiz. Adana'da kurulmuş video oyunu
+              tasarımcılarına yönelik ilk STK olma özelliğini taşımaktayız.
+            </p>
+            <p>
+              Amacımız; oyun tasarımı alanında kariyer yapmak isteyen bireylere gerekli bilgi, ağ ve
+              mentörlük desteğini sunmak, bu ekosistemi Adana'da ve Türkiye'de güçlendirmektir.
+            </p>
+            <p>
+              Konferanslar, atölye çalışmaları, game jam etkinlikleri ve üniversite işbirlikleri aracılığıyla
+              topluluğumuzu her geçen gün büyütüyoruz.
+            </p>
+          </div>
+          <div class="mission-visual observe">
+            <h3>// KRONOLOJİ</h3>
+            <div class="milestone">
+              <div class="milestone-dot"></div>
+              <div class="milestone-text">
+                <h4>2026 — Kuruluş</h4>
+                <p>Video Oyunu Tasarımı Derneği, Adana'da kuruldu.</p>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-dot yellow"></div>
+              <div class="milestone-text">
+                <h4>ATÜ VOT İşbirliği</h4>
+                <p>Adana Alparslan Türkeş Üniversitesi ile aktif işbirliği başladı.</p>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-dot pink"></div>
+              <div class="milestone-text">
+                <h4>İlk Etkinlikler</h4>
+                <p>Yeni Seviye webinarı ve Ova Jam etkinlikleri gerçekleştirildi.</p>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-dot orange"></div>
+              <div class="milestone-text">
+                <h4>Projeler Hayata Geçiyor</h4>
+                <p>Kampüs Macerası ve Tide Mobile projeleri geliştirme aşamasında.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT WE DO -->
+    <section class="what-we-do">
+      <div class="container">
+        <div class="tag" style="display:block; text-align:center;">// FAALİYETLERİMİZ</div>
+        <h2 class="section-title">Neler Yapıyoruz?</h2>
+        <p class="section-subtitle">Oyun geliştirme topluluğuna üç temel eksen üzerinden katkı sunuyoruz.</p>
+        <div class="pillars-grid">
+          <div class="pillar p1 observe">
+            <span class="pillar-icon">🎤</span>
+            <h3>Konferanslar & Atölyeler</h3>
+            <p>Oyun tasarımı ve alt dallarıyla alakalı konularda uzman isimlerle birlikte konferanslar ve atölye çalışmaları gerçekleştiriyoruz. Sektörün önde gelen isimlerini Adana ile buluşturuyoruz.</p>
+          </div>
+          <div class="pillar p2 observe">
+            <span class="pillar-icon">🏛️</span>
+            <h3>Üniversite İşbirlikleri</h3>
+            <p>Adana Alparslan Türkeş Üniversitesi'nde bulunan ATÜ VOT ile öğrencilerle doğrudan temas kuruyoruz. Üniversite ağımızı gün geçtikçe genişletiyoruz.</p>
+          </div>
+          <div class="pillar p3 observe">
+            <span class="pillar-icon">🌐</span>
+            <h3>Networking & Mentör Desteği</h3>
+            <p>Sektörde kariyer yapmak isteyen kişilere birebir mentörlük ve ortak proje geliştirebilecekleri networking alanı sağlıyoruz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <section>
+      <div class="container">
+        <div class="tag" style="display:block; text-align:center;">// DEĞERLERİMİZ</div>
+        <h2 class="section-title">Neye İnanıyoruz?</h2>
+        <p class="section-subtitle">Derneğimizin temel değerleri.</p>
+        <div class="values-grid">
+          <div class="value-card observe">
+            <div class="value-icon vi1">🤝</div>
+            <div class="value-text">
+              <h3>Topluluk Önce</h3>
+              <p>Oyun geliştirme topluluğunun birlikte büyümesine inanıyoruz. Her üyemiz bu topluluğun bir parçasıdır.</p>
+            </div>
+          </div>
+          <div class="value-card observe">
+            <div class="value-icon vi2">🚀</div>
+            <div class="value-text">
+              <h3>Sürekli Öğrenme</h3>
+              <p>Hızla gelişen oyun endüstrisinde öğrenmeyi durdurmamak en büyük rekabet avantajıdır.</p>
+            </div>
+          </div>
+          <div class="value-card observe">
+            <div class="value-icon vi3">💡</div>
+            <div class="value-text">
+              <h3>Yaratıcılık</h3>
+              <p>Oyun tasarımı özünde yaratıcı bir disiplindir. Yaratıcı düşünceyi her zaman ön planda tutuyoruz.</p>
+            </div>
+          </div>
+          <div class="value-card observe">
+            <div class="value-icon vi4">🌍</div>
+            <div class="value-text">
+              <h3>Erişilebilirlik</h3>
+              <p>Oyun geliştirme bilgisinin herkese, özellikle Adana ve çevre illerdeki gençlere ulaşmasını istiyoruz.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container observe">
+        <h2>Aramıza Katıl</h2>
+        <p>Oyun geliştirme yolculuğunda yalnız değilsin.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="yonetim.html" class="btn btn-primary">Yönetim Ekibimiz</a>
+          <a href="iletisim.html" class="btn btn-outline">Bize Ulaş</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:0.5rem; display:inline-flex;">
+            <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+            <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+          </a>
+          <p>Adana merkezli, oyun tasarımı alanında kariyer yapmak isteyen herkese açık sivil toplum kuruluşu.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/vot_stk?igsh=MTUwZGlqc2VvcXVtcg==" class="social-icon" target="_blank" rel="noopener">📸</a>
+            <a href="#" class="social-icon">🐦</a>
+            <a href="https://www.linkedin.com/company/vot_stk/?lipi=urn%3Ali%3Apage%3Ad_flagship3_company%3B5Ob9W7m2QhSc664IVXyoxA%3D%3D" class="social-icon" target="_blank" rel="noopener">💼</a>
+            <a href="#" class="social-icon">▶️</a>
+            <a href="#" class="social-icon">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>SAYFALAR</h4>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="yonetim.html">Yönetim Ekibi</a></li>
+            <li><a href="projeler.html">Projeler</a></li>
+            <li><a href="etkinlikler.html">Etkinlikler</a></li>
+      <li><a href="gonullu.html">Gönüllü Ol</a></li>
+            <li><a href="bagis.html">Bağış Yap</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>İLETİŞİM</h4>
+          <ul>
+            <li><a href="#">📍 Adana, Türkiye</a></li>
+            <li><a href="mailto:vot.stk@gmail.com">✉️ vot.stk@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 <span>Video Oyunu Tasarımı Derneği</span>. Tüm hakları saklıdır.</p>
+        <p>Adana'dan 🎮 ile yapıldı</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

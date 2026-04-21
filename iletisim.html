@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim — VOT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero {
+      background: radial-gradient(ellipse at top, #1a0a3a 0%, var(--bg-dark) 60%);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-pixel);
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .page-hero p {
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* CONTACT GRID */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* INFO COLUMN */
+    .contact-info { }
+
+    .contact-info h2 {
+      font-family: var(--font-pixel);
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      margin-bottom: 1.25rem;
+      line-height: 1.7;
+    }
+
+    .contact-info p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-items { margin-bottom: 2rem; }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      transition: all 0.3s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--purple);
+      box-shadow: var(--glow);
+    }
+
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(124,58,237,0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text { }
+    .contact-item-text strong { display: block; font-size: 0.85rem; margin-bottom: 0.25rem; }
+    .contact-item-text span { color: var(--gray); font-size: 0.82rem; }
+
+    /* SOCIAL */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .social-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.3s;
+    }
+
+    .social-card:hover {
+      border-color: var(--purple);
+      color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: var(--glow);
+    }
+
+    .social-card .sc-icon { font-size: 1.5rem; }
+
+    /* FORM */
+    .contact-form-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .contact-form-wrap h3 {
+      font-family: var(--font-pixel);
+      font-size: 0.65rem;
+      color: var(--yellow);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.75rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--gray);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--white);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(148,163,184,0.5);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 140px; }
+
+    .form-group select option { background: var(--bg-card2); }
+
+    .form-submit {
+      width: 100%;
+      justify-content: center;
+      font-size: 1rem;
+      padding: 0.9rem;
+    }
+
+    .form-note {
+      text-align: center;
+      margin-top: 1rem;
+      color: var(--gray);
+      font-size: 0.78rem;
+    }
+
+    /* SUCCESS MESSAGE (hidden by default) */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .form-success .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .form-success h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .form-success p { color: var(--gray); font-size: 0.9rem; }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .social-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .social-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+      <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="hakkimizda.html">Hakkımızda</a></li>
+      <li><a href="yonetim.html">Yönetim</a></li>
+      <li><a href="projeler.html">Projeler</a></li>
+      <li><a href="etkinlikler.html">Etkinlikler</a></li>
+      <li><a href="gonullu.html">Gönüllü Ol</a></li>
+      <li><a href="bagis.html">Bağış Yap</a></li>
+      <li><a href="iletisim.html" class="nav-cta active">İletişim</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main>
+    <div class="page-hero">
+      <div style="position:relative; z-index:2;">
+        <div class="tag">// İLETİŞİM</div>
+        <h1>Bize Ulaş</h1>
+        <p>Soru, öneri veya işbirliği teklifi için her zaman buradayız.</p>
+      </div>
+    </div>
+
+    <div class="pixel-divider"></div>
+
+    <section>
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- INFO -->
+          <div class="contact-info observe">
+            <div class="tag">// BİLGİLER</div>
+            <h2>İletişime Geçelim</h2>
+            <p>
+              Etkinliklerimiz, projelerimiz veya derneğimiz hakkında merak ettiğin her şeyi sorabilirsin.
+              En kısa sürede dönüş yapacağız.
+            </p>
+
+            <div class="contact-items">
+              <div class="contact-item">
+                <div class="contact-item-icon">📍</div>
+                <div class="contact-item-text">
+                  <strong>Konum</strong>
+                  <span>Adana, Türkiye</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">✉️</div>
+                <div class="contact-item-text">
+                  <strong>E-posta</strong>
+                  <span>vot.stk@gmail.com</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tag" style="margin-bottom:1rem;">// SOSYAL MEDYA</div>
+            <div class="social-grid">
+              <a href="https://www.instagram.com/vot_stk?igsh=MTUwZGlqc2VvcXVtcg==" class="social-card" target="_blank" rel="noopener">
+                <span class="sc-icon">📸</span>
+                <span>Instagram</span>
+              </a>
+              <a href="#" class="social-card">
+                <span class="sc-icon">🐦</span>
+                <span>Twitter/X</span>
+              </a>
+              <a href="https://www.linkedin.com/company/vot_stk/?lipi=urn%3Ali%3Apage%3Ad_flagship3_company%3B5Ob9W7m2QhSc664IVXyoxA%3D%3D" class="social-card" target="_blank" rel="noopener">
+                <span class="sc-icon">💼</span>
+                <span>LinkedIn</span>
+              </a>
+              <a href="#" class="social-card">
+                <span class="sc-icon">▶️</span>
+                <span>YouTube</span>
+              </a>
+              <a href="#" class="social-card">
+                <span class="sc-icon">💬</span>
+                <span>Discord</span>
+              </a>
+              <a href="#" class="social-card">
+                <span class="sc-icon">🎮</span>
+                <span>Twitch</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- FORM -->
+          <div class="contact-form-wrap observe">
+            <h3>// MESAJ GÖNDER</h3>
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Ad Soyad</label>
+                  <input type="text" id="name" placeholder="Adın Soyadın" required />
+                </div>
+                <div class="form-group">
+                  <label for="email">E-posta</label>
+                  <input type="email" id="email" placeholder="ornek@email.com" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="subject">Konu</label>
+                <select id="subject">
+                  <option value="">Konu seçin...</option>
+                  <option value="etkinlik">Etkinlik Hakkında</option>
+                  <option value="uyelik">Üyelik</option>
+                  <option value="isbirligi">İşbirliği Teklifi</option>
+                  <option value="proje">Proje</option>
+                  <option value="medya">Medya / Basın</option>
+                  <option value="diger">Diğer</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">Mesajın</label>
+                <textarea id="message" placeholder="Mesajını buraya yaz..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary form-submit">Gönder →</button>
+              <p class="form-note">Formunu gönderdikten sonra en kısa sürede dönüş yapacağız.</p>
+            </form>
+            <div class="form-success" id="formSuccess">
+              <div class="success-icon">✅</div>
+              <h4>Mesajın İletildi!</h4>
+              <p>En kısa sürede seninle iletişime geçeceğiz.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:0.5rem; display:inline-flex;">
+            <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+            <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+          </a>
+          <p>Adana merkezli, oyun tasarımı alanında kariyer yapmak isteyen herkese açık sivil toplum kuruluşu.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/vot_stk?igsh=MTUwZGlqc2VvcXVtcg==" class="social-icon" target="_blank" rel="noopener">📸</a>
+            <a href="#" class="social-icon">🐦</a>
+            <a href="https://www.linkedin.com/company/vot_stk/?lipi=urn%3Ali%3Apage%3Ad_flagship3_company%3B5Ob9W7m2QhSc664IVXyoxA%3D%3D" class="social-icon" target="_blank" rel="noopener">💼</a>
+            <a href="#" class="social-icon">▶️</a>
+            <a href="#" class="social-icon">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>SAYFALAR</h4>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="yonetim.html">Yönetim Ekibi</a></li>
+            <li><a href="projeler.html">Projeler</a></li>
+            <li><a href="etkinlikler.html">Etkinlikler</a></li>
+      <li><a href="gonullu.html">Gönüllü Ol</a></li>
+            <li><a href="bagis.html">Bağış Yap</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>İLETİŞİM</h4>
+          <ul>
+            <li><a href="#">📍 Adana, Türkiye</a></li>
+            <li><a href="mailto:vot.stk@gmail.com">✉️ vot.stk@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 <span>Video Oyunu Tasarımı Derneği</span>. Tüm hakları saklıdır.</p>
+        <p>Adana'dan 🎮 ile yapıldı</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Lütfen zorunlu alanları doldurun.');
+        return;
+      }
+
+      // Burada gerçek bir backend entegrasyonu yapılabilir
+      form.style.display = 'none';
+      success.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

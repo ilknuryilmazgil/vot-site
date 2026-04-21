@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeler — VOT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero {
+      background: radial-gradient(ellipse at top, #1a0a3a 0%, var(--bg-dark) 60%);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-pixel);
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .page-hero p {
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* PROJECT DETAIL */
+    .project-detail {
+      padding: 5rem 2rem;
+    }
+
+    .project-detail:nth-child(even) {
+      background: var(--bg-card);
+    }
+
+    .project-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .project-inner.reverse { direction: rtl; }
+    .project-inner.reverse > * { direction: ltr; }
+
+    .project-visual {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+    }
+
+    .project-visual.campus {
+      background: linear-gradient(135deg, #0d2a0d, #1a3a1a);
+      border-color: rgba(34,197,94,0.3);
+    }
+
+    .project-visual.tide {
+      background: linear-gradient(135deg, #0a1a3a, #0d1a4a);
+      border-color: rgba(59,130,246,0.3);
+    }
+
+    .project-visual-label {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-pixel);
+      font-size: 0.45rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .project-text .tag { margin-bottom: 1rem; }
+
+    .project-text h2 {
+      font-family: var(--font-pixel);
+      font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .project-text p {
+      color: var(--gray);
+      line-height: 1.9;
+      margin-bottom: 1rem;
+      font-size: 0.975rem;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-contributors {
+      margin-top: 1.5rem;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .project-contributors h4 {
+      font-family: var(--font-pixel);
+      font-size: 0.5rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .contributors-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .contributor {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .contributor-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .ca1 { background: linear-gradient(135deg, #3730a3, #7c3aed); }
+    .ca2 { background: linear-gradient(135deg, #065f46, #0e7490); }
+    .ca3 { background: linear-gradient(135deg, #be185d, #7c3aed); }
+    .ca4 { background: linear-gradient(135deg, #92400e, #d97706); }
+    .ca5 { background: linear-gradient(135deg, #0e7490, #3730a3); }
+
+    .contributor-info { }
+    .contributor-info strong { font-size: 0.875rem; display: block; }
+    .contributor-info span { font-size: 0.78rem; color: var(--gray); }
+
+    /* TIDE APPS */
+    .tide-apps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .app-card {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .app-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-3px);
+    }
+
+    .app-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+    .app-name { font-weight: 800; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .app-desc { font-size: 0.78rem; color: var(--gray); }
+    .app-status {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: rgba(249,115,22,0.15);
+      color: var(--orange);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .project-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .project-inner.reverse { direction: ltr; }
+      .tide-apps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+      <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="hakkimizda.html">Hakkımızda</a></li>
+      <li><a href="yonetim.html">Yönetim</a></li>
+      <li><a href="projeler.html" class="active">Projeler</a></li>
+      <li><a href="etkinlikler.html">Etkinlikler</a></li>
+      <li><a href="gonullu.html">Gönüllü Ol</a></li>
+      <li><a href="bagis.html">Bağış Yap</a></li>
+      <li><a href="iletisim.html" class="nav-cta">İletişim</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main>
+    <div class="page-hero">
+      <div style="position:relative; z-index:2;">
+        <div class="tag">// PROJELERİMİZ</div>
+        <h1>Neler Geliştiriyoruz?</h1>
+        <p>Derneğimiz bünyesinde hayata geçirilen projeler ve girişimler.</p>
+      </div>
+    </div>
+
+    <div class="pixel-divider"></div>
+
+    <!-- KAMPUS MACERASI -->
+    <div class="project-detail">
+      <div class="project-inner">
+        <div class="project-visual campus observe">
+          🏫
+          <div class="project-visual-label">// KAMPÜS MACERASI</div>
+        </div>
+        <div class="project-text observe">
+          <div class="tag">// PROJE 01</div>
+          <h2>Kampüs Macerası</h2>
+          <div class="project-meta">
+            <span class="badge badge-purple">Oyunlaştırma</span>
+            <span class="badge badge-yellow">Geliştirme Aşamasında</span>
+          </div>
+          <p>
+            Türkiye'nin ilk ve tek üniversite öğrenci topluluğu tarafından yapılan oyunlaştırma projesi.
+            Eğitimden ziyade eğlence ve tanıtımı hedefleyen bu proje, kampüs hayatını oyunlaştırarak
+            öğrencilere benzersiz bir deneyim sunmayı amaçlıyor.
+          </p>
+          <p>
+            Aktif olarak yönetim ekibimizden Asil Bozdoğan, Rıdvan Ege Burkaş ve ATÜ VOT kadrosundan
+            Ceyda Padem ile Hakan Karateke tarafından geliştirilmektedir.
+          </p>
+          <div class="project-contributors">
+            <h4>// GELİŞTİRİCİLER</h4>
+            <div class="contributors-list">
+              <div class="contributor">
+                <div class="contributor-avatar ca1">🎮</div>
+                <div class="contributor-info">
+                  <strong>Asil Bozdoğan</strong>
+                  <span>3D Tasarım & Proje Yönetimi</span>
+                </div>
+              </div>
+              <div class="contributor">
+                <div class="contributor-avatar ca2">⚡</div>
+                <div class="contributor-info">
+                  <strong>Rıdvan Ege Burkaş</strong>
+                  <span>Senaryo & Oyun Tasarımı</span>
+                </div>
+              </div>
+              <div class="contributor">
+                <div class="contributor-avatar ca3">🌟</div>
+                <div class="contributor-info">
+                  <strong>Ceyda Padem</strong>
+                  <span>ATÜ VOT Kadrosu</span>
+                </div>
+              </div>
+              <div class="contributor">
+                <div class="contributor-avatar ca4">🔥</div>
+                <div class="contributor-info">
+                  <strong>Hakan Karateke</strong>
+                  <span>ATÜ VOT Kadrosu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIDE MOBILE -->
+    <div class="project-detail">
+      <div class="project-inner reverse">
+        <div class="project-visual tide observe">
+          🌊
+          <div class="project-visual-label">// TIDE MOBILE</div>
+        </div>
+        <div class="project-text observe">
+          <div class="tag">// PROJE 02</div>
+          <h2>Tide Mobile</h2>
+          <div class="project-meta">
+            <span class="badge badge-orange">Mobil Uygulama</span>
+            <span class="badge badge-yellow">Geliştirme Aşamasında</span>
+          </div>
+          <p>
+            Bünyemizde yönetim kurulunda görev yapan İlknur Yılmazgil ve Cansun Tanıl Tabakoğlu'nun
+            ortak girişimi. Tide Mobile, mobil uygulama geliştirme alanında aktif olarak çalışan
+            bir yazılım şirketidir.
+          </p>
+          <p>
+            Firma bünyesinde geliştirilen iki mobil uygulama geliştirme aşamasında devam etmektedir.
+          </p>
+          <div class="tide-apps">
+            <div class="app-card">
+              <span class="app-icon">💰</span>
+              <div class="app-name">Modi</div>
+              <div class="app-desc">Mobil para yönetim uygulaması</div>
+              <div class="app-status">Geliştiriliyor</div>
+            </div>
+            <div class="app-card">
+              <span class="app-icon">🌙</span>
+              <div class="app-name">Luna Para</div>
+              <div class="app-desc">Mobil finansal asistan</div>
+              <div class="app-status">Geliştiriliyor</div>
+            </div>
+          </div>
+          <div class="project-contributors" style="margin-top:1.5rem;">
+            <h4>// KURUCU EKİP</h4>
+            <div class="contributors-list">
+              <div class="contributor">
+                <div class="contributor-avatar ca5">💻</div>
+                <div class="contributor-info">
+                  <strong>İlknur Yılmazgil</strong>
+                  <span>Psikolog, Yazılımcı & Kurucu</span>
+                </div>
+              </div>
+              <div class="contributor">
+                <div class="contributor-avatar ca4">📱</div>
+                <div class="contributor-info">
+                  <strong>Cansun Tanıl Tabakoğlu</strong>
+                  <span>İşletme Mühendisi, Yazılımcı & Kurucu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <section style="background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(236,72,153,0.1)); border-top:1px solid var(--border); text-align:center; padding: 5rem 2rem;">
+      <div class="container observe">
+        <div class="tag" style="display:block; margin-bottom:1rem;">// KATKI YAP</div>
+        <h2 class="section-title">Projelere Ortak Ol</h2>
+        <p style="color:var(--gray); margin-bottom:2rem; max-width:520px; margin-left:auto; margin-right:auto; line-height:1.8;">
+          Geliştirdiğimiz projelere katkı sağlamak veya birlikte yeni projeler üretmek için bize ulaş.
+        </p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="iletisim.html" class="btn btn-primary">Bize Ulaş</a>
+          <a href="etkinlikler.html" class="btn btn-outline">Etkinliklere Katıl</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:0.5rem; display:inline-flex;">
+            <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+            <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+          </a>
+          <p>Adana merkezli, oyun tasarımı alanında kariyer yapmak isteyen herkese açık sivil toplum kuruluşu.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/vot_stk?igsh=MTUwZGlqc2VvcXVtcg==" class="social-icon" target="_blank" rel="noopener">📸</a>
+            <a href="#" class="social-icon">🐦</a>
+            <a href="https://www.linkedin.com/company/vot_stk/?lipi=urn%3Ali%3Apage%3Ad_flagship3_company%3B5Ob9W7m2QhSc664IVXyoxA%3D%3D" class="social-icon" target="_blank" rel="noopener">💼</a>
+            <a href="#" class="social-icon">▶️</a>
+            <a href="#" class="social-icon">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>SAYFALAR</h4>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="yonetim.html">Yönetim Ekibi</a></li>
+            <li><a href="projeler.html">Projeler</a></li>
+            <li><a href="etkinlikler.html">Etkinlikler</a></li>
+      <li><a href="gonullu.html">Gönüllü Ol</a></li>
+            <li><a href="bagis.html">Bağış Yap</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>İLETİŞİM</h4>
+          <ul>
+            <li><a href="#">📍 Adana, Türkiye</a></li>
+            <li><a href="mailto:vot.stk@gmail.com">✉️ vot.stk@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 <span>Video Oyunu Tasarımı Derneği</span>. Tüm hakları saklıdır.</p>
+        <p>Adana'dan 🎮 ile yapıldı</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etkinlikler — VOT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero {
+      background: radial-gradient(ellipse at top, #1a0a3a 0%, var(--bg-dark) 60%);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-pixel);
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .page-hero p {
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* FILTER TABS */
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .filter-tab {
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--gray);
+      transition: all 0.2s;
+    }
+
+    .filter-tab:hover, .filter-tab.active {
+      background: rgba(124,58,237,0.2);
+      color: var(--white);
+      border-color: var(--purple);
+    }
+
+    /* EVENTS GRID */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .event-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-5px);
+      box-shadow: var(--glow);
+    }
+
+    .event-header {
+      padding: 1.5rem 1.5rem 1rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .event-date-box {
+      background: rgba(124,58,237,0.15);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+      min-width: 64px;
+      flex-shrink: 0;
+    }
+
+    .event-date-box.confirmed {
+      background: rgba(124,58,237,0.25);
+      border-color: var(--purple);
+    }
+
+    .event-date-box.tbd {
+      background: rgba(100,100,100,0.1);
+      border-color: rgba(148,163,184,0.2);
+    }
+
+    .event-day {
+      font-family: var(--font-pixel);
+      font-size: 1.1rem;
+      color: var(--white);
+      display: block;
+    }
+
+    .event-month {
+      font-size: 0.7rem;
+      color: var(--gray);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .event-tbd-label {
+      font-family: var(--font-pixel);
+      font-size: 0.38rem;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+      line-height: 1.4;
+    }
+
+    .event-header-text { flex: 1; }
+
+    .event-type {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+
+    .et-webinar { background: rgba(124,58,237,0.2); color: var(--purple-light); }
+    .et-gamejam { background: rgba(249,115,22,0.2); color: var(--orange); }
+    .et-teknik { background: rgba(59,130,246,0.2); color: #60a5fa; }
+    .et-toplanti { background: rgba(34,197,94,0.2); color: #4ade80; }
+
+    .event-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .event-body {
+      padding: 0 1.5rem 1rem;
+      flex: 1;
+    }
+
+    .event-body p {
+      color: var(--gray);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+    }
+
+    .event-meta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .event-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--gray);
+    }
+
+    .event-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .coming-soon-label {
+      font-family: var(--font-pixel);
+      font-size: 0.4rem;
+      color: var(--yellow);
+      letter-spacing: 0.1em;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* PAST EVENTS */
+    .past-section { background: var(--bg-card); }
+
+    .past-event {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding: 1.5rem;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      transition: all 0.3s;
+    }
+
+    .past-event:hover {
+      border-color: var(--purple);
+      box-shadow: var(--glow);
+    }
+
+    .past-event-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .past-event-icon.g1 { background: rgba(124,58,237,0.2); }
+    .past-event-info { flex: 1; }
+    .past-event-info h3 { font-weight: 800; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .past-event-info p { color: var(--gray); font-size: 0.85rem; line-height: 1.5; }
+    .past-event-date { color: var(--gray); font-size: 0.78rem; margin-top: 0.5rem; }
+
+    @media (max-width: 768px) {
+      .events-grid { grid-template-columns: 1fr; }
+      .past-event { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+      <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="hakkimizda.html">Hakkımızda</a></li>
+      <li><a href="yonetim.html">Yönetim</a></li>
+      <li><a href="projeler.html">Projeler</a></li>
+      <li><a href="etkinlikler.html" class="active">Etkinlikler</a></li>
+      <li><a href="gonullu.html">Gönüllü Ol</a></li>
+      <li><a href="bagis.html">Bağış Yap</a></li>
+      <li><a href="iletisim.html" class="nav-cta">İletişim</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main>
+    <div class="page-hero">
+      <div style="position:relative; z-index:2;">
+        <div class="tag">// ETKİNLİK TAKVİMİ</div>
+        <h1>Etkinlikler</h1>
+        <p>Webinarlar, game jam'ler, teknik geziler ve daha fazlası. Topluluğumuzla birlikte öğren ve büyü.</p>
+      </div>
+    </div>
+
+    <div class="pixel-divider"></div>
+
+    <!-- UPCOMING -->
+    <section>
+      <div class="container">
+        <div class="tag" style="display:block; text-align:center; margin-bottom:1.5rem;">// YAKLAŞAN ETKİNLİKLER</div>
+        <h2 class="section-title">Etkinlik Takvimi</h2>
+        <p class="section-subtitle">Sitemiz yeni kurulmuş olup güncellemeler devam etmektedir. Çok yakında yeni etkinlikler ve projelerle burayı uçuracağız!</p>
+
+        <div class="events-grid">
+
+          <!-- Confirmed Event -->
+          <div class="event-card observe">
+            <div class="event-header">
+              <div class="event-date-box confirmed">
+                <span class="event-day">27</span>
+                <span class="event-month">MART</span>
+              </div>
+              <div class="event-header-text">
+                <div class="event-type et-toplanti">Toplantı</div>
+                <div class="event-title">Genel Ekip Toplantısı — Sektöre İlgi Duyanlara Açık</div>
+              </div>
+            </div>
+            <div class="event-body">
+              <p>Genel ekip toplantısı ve sektöre ilgi duyanlara açık buluşma. Neler yapabiliriz üzerine fikir alışverişi yapacağız.</p>
+              <div class="event-meta">
+                <div class="event-meta-item">🕒 <span>15:00</span></div>
+                <div class="event-meta-item">💻 <span>Online</span></div>
+                <div class="event-meta-item">📍 <span>Ar-Ge Girişim Merkezi</span></div>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="badge badge-purple">Gerçekleşti</span>
+            </div>
+          </div>
+
+          <!-- TBD Event 1 -->
+          <div class="event-card observe">
+            <div class="event-header">
+              <div class="event-date-box tbd">
+                <div class="event-tbd-label">TARİH<br>BELİRLENECEK</div>
+              </div>
+              <div class="event-header-text">
+                <div class="event-type et-webinar">Webinar</div>
+                <div class="event-title">Yapay Zeka ve Oyun — Oyunlardaki Yapay Zeka Algoritmaları</div>
+              </div>
+            </div>
+            <div class="event-body">
+              <p>Kodluyoruz ekibinden isimlerin katılımı ile oyunlardaki yapay zeka algoritmaları üzerine bir webinar.</p>
+              <div class="event-meta">
+                <div class="event-meta-item">💻 <span>Online</span></div>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="coming-soon-label">NET TAKVİM ÇOK YAKINDA</span>
+              <span class="badge badge-yellow">Yakında</span>
+            </div>
+          </div>
+
+          <!-- TBD Event 2 -->
+          <div class="event-card observe">
+            <div class="event-header">
+              <div class="event-date-box tbd">
+                <div class="event-tbd-label">TARİH<br>BELİRLENECEK</div>
+              </div>
+              <div class="event-header-text">
+                <div class="event-type et-gamejam">Game Jam</div>
+                <div class="event-title">Ova Jam — Adana'nın İlk Game Jam Deneyimi</div>
+              </div>
+            </div>
+            <div class="event-body">
+              <p>Adana ve çevre illerdeki kişilerin katılımı ile gerçekleşecek Adana'nın ilk game jam deneyimi.</p>
+              <div class="event-meta">
+                <div class="event-meta-item">📍 <span>Yer Belirlenecek</span></div>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="coming-soon-label">NET TAKVİM ÇOK YAKINDA</span>
+              <span class="badge badge-orange">Yakında</span>
+            </div>
+          </div>
+
+          <!-- TBD Event 3 -->
+          <div class="event-card observe">
+            <div class="event-header">
+              <div class="event-date-box tbd">
+                <div class="event-tbd-label">TARİH<br>BELİRLENECEK</div>
+              </div>
+              <div class="event-header-text">
+                <div class="event-type et-teknik">Teknik Gezi</div>
+                <div class="event-title">İstanbul'a Teknik Gezi — Oyun Firmalarını Ziyaret</div>
+              </div>
+            </div>
+            <div class="event-body">
+              <p>İstanbul'daki oyun firmalarına düzenlenecek teknik gezi programı. Sektörü yerinde görmek için büyük bir fırsat.</p>
+              <div class="event-meta">
+                <div class="event-meta-item">📍 <span>İstanbul</span></div>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="coming-soon-label">NET TAKVİM ÇOK YAKINDA</span>
+              <span class="badge badge-yellow">Yakında</span>
+            </div>
+          </div>
+
+          <!-- TBD Event 4 -->
+          <div class="event-card observe">
+            <div class="event-header">
+              <div class="event-date-box tbd">
+                <div class="event-tbd-label">TARİH<br>BELİRLENECEK</div>
+              </div>
+              <div class="event-header-text">
+                <div class="event-type et-webinar">Webinar</div>
+                <div class="event-title">Şirket Kurmak — Kaan Karahancı ile Girişimcilik</div>
+              </div>
+            </div>
+            <div class="event-body">
+              <p>Sektörde şirket açılırken dikkat edilmesi gerekenlerin Kaan Karahancı tarafından anlatılacağı webinar.</p>
+              <div class="event-meta">
+                <div class="event-meta-item">💻 <span>Online</span></div>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="coming-soon-label">NET TAKVİM ÇOK YAKINDA</span>
+              <span class="badge badge-yellow">Yakında</span>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(236,72,153,0.1)); border-top:1px solid var(--border); text-align:center; padding: 5rem 2rem;">
+      <div class="container observe">
+        <div class="tag" style="display:block; margin-bottom:1rem;">// HABERDAR OL</div>
+        <h2 class="section-title">Etkinlik Duyurularını Kaçırma</h2>
+        <p style="color:var(--gray); margin-bottom:2rem; max-width:480px; margin-left:auto; margin-right:auto; line-height:1.8;">
+          Sosyal medya hesaplarımızı takip ederek güncel etkinlik duyurularından anında haberdar ol.
+        </p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="iletisim.html" class="btn btn-primary">Bize Ulaş</a>
+          <a href="#" class="btn btn-outline">Sosyal Medya →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:0.5rem; display:inline-flex;">
+            <div class="nav-logo-icon"><img src="img/logo.png" alt="VOT Logo"></div>
+            <div class="nav-logo-text">VIDEO OYUNU<br><span>TASARIMI DERNEĞİ</span></div>
+          </a>
+          <p>Adana merkezli, oyun tasarımı alanında kariyer yapmak isteyen herkese açık sivil toplum kuruluşu.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/vot_stk?igsh=MTUwZGlqc2VvcXVtcg==" class="social-icon" target="_blank" rel="noopener">📸</a>
+            <a href="#" class="social-icon">🐦</a>
+            <a href="https://www.linkedin.com/company/vot_stk/?lipi=urn%3Ali%3Apage%3Ad_flagship3_company%3B5Ob9W7m2QhSc664IVXyoxA%3D%3D" class="social-icon" target="_blank" rel="noopener">💼</a>
+            <a href="#" class="social-icon">▶️</a>
+            <a href="#" class="social-icon">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>SAYFALAR</h4>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="yonetim.html">Yönetim Ekibi</a></li>
+            <li><a href="projeler.html">Projeler</a></li>
+            <li><a href="etkinlikler.html">Etkinlikler</a></li>
+      <li><a href="gonullu.html">Gönüllü Ol</a></li>
+            <li><a href="bagis.html">Bağış Yap</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>İLETİŞİM</h4>
+          <ul>
+            <li><a href="#">📍 Adana, Türkiye</a></li>
+            <li><a href="mailto:vot.stk@gmail.com">✉️ vot.stk@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 <span>Video Oyunu Tasarımı Derneği</span>. Tüm hakları saklıdır.</p>
+        <p>Adana'dan 🎮 ile yapıldı</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
